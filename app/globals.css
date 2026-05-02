@@ -1,0 +1,116 @@
+@import "tailwindcss";
+
+:root {
+  /* Colors */
+  --brand-purple: #7c3aed;
+  --brand-purple-light: #a78bfa;
+  --brand-purple-dark: #5b21b6;
+  --brand-purple-bg: #f5f3ff;
+  --brand-yellow: #f59e0b;
+  --brand-yellow-light: #fde68a;
+  --brand-green: #10b981;
+  --brand-pink: #ec4899;
+  --brand-navy: #1e1b4b;
+  --brand-navy-dark: #0f0d2d;
+
+  /* Raw Backgrounds */
+  --background: #ffffff;
+  --foreground: #0a0a0a;
+
+  /* Shadows */
+  --shadow-card: 0 4px 24px rgba(124, 58, 237, 0.08);
+  --shadow-card-hover: 0 8px 40px rgba(124, 58, 237, 0.16);
+  --shadow-purple: 0 8px 32px rgba(124, 58, 237, 0.3);
+  --shadow-yellow: 0 8px 24px rgba(245, 158, 11, 0.3);
+}
+
+@theme inline {
+  --color-brand-purple: var(--brand-purple);
+  --color-brand-purple-light: var(--brand-purple-light);
+  --color-brand-purple-dark: var(--brand-purple-dark);
+  --color-brand-purple-bg: var(--brand-purple-bg);
+  --color-brand-yellow: var(--brand-yellow);
+  --color-brand-yellow-light: var(--brand-yellow-light);
+  --color-brand-green: var(--brand-green);
+  --color-brand-pink: var(--brand-pink);
+  --color-brand-navy: var(--brand-navy);
+  
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  
+  --shadow-card: var(--shadow-card);
+  --shadow-card-hover: var(--shadow-card-hover);
+  --shadow-purple: var(--shadow-purple);
+  --shadow-yellow: var(--shadow-yellow);
+
+  --font-sans: Arial, Helvetica, sans-serif;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #0a0a0a;
+    --foreground: #ededed;
+  }
+}
+
+/* Base Styles */
+@layer base {
+  body {
+    background-color: var(--background);
+    color: var(--foreground);
+    @apply antialiased;
+  }
+}
+
+/* Components */
+@layer components {
+  .container-main {
+    @apply max-w-7xl mx-auto px-4 sm:px-6 lg:px-8;
+  }
+
+  .section-padding {
+    @apply py-16 md:py-24;
+  }
+
+  /* Shared Button Style - Defining it as a selector instead of using @apply inside @apply */
+  .btn-primary, 
+  .btn-outline, 
+  .btn-yellow {
+    @apply inline-flex items-center gap-2 px-6 py-3 font-semibold rounded-full transition-all duration-300 hover:-translate-y-0.5 active:translate-y-0;
+  }
+
+  .btn-primary {
+    @apply bg-brand-purple text-white shadow-purple hover:bg-brand-purple-dark hover:shadow-lg;
+  }
+
+  .btn-outline {
+    @apply border-2 border-brand-purple text-brand-purple hover:bg-brand-purple hover:text-white;
+  }
+
+  .btn-yellow {
+    @apply bg-brand-yellow text-white shadow-yellow hover:bg-amber-600 hover:shadow-lg;
+  }
+
+  /* Rest of your components */
+  .gradient-text {
+    @apply bg-clip-text text-transparent bg-gradient-to-r from-brand-purple to-purple-500;
+  }
+
+  .card-base {
+    @apply bg-white dark:bg-zinc-900 rounded-2xl shadow-card border border-gray-50 dark:border-zinc-800;
+  }
+
+  .tag-pill {
+    @apply inline-flex items-center gap-1.5 text-xs font-bold text-brand-purple bg-brand-purple-bg px-3 py-1.5 rounded-full uppercase tracking-wider;
+  }
+}
+
+/* Animations */
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-12px); }
+}
+
+.animate-float {
+  animation: float 6s ease-in-out infinite;
+}
